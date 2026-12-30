@@ -231,17 +231,17 @@ class HAPAccessoryConfigurationLightbulbColor extends HAPAccessoryConfigurationL
     {
         return [
             'de' => [
-                'Lightbulb (Color)'                          => 'Lampe (Farbig)',
-                'VariableID'                                 => 'VariablenID',
-                'BrightnessID'                               => 'HelligkeitsID',
-                'Variable missing'                           => 'Variable fehlt',
+                'Lightbulb (Color)'                              => 'Lampe (Farbig)',
+                'VariableID'                                     => 'VariablenID',
+                'BrightnessID'                                   => 'HelligkeitsID',
+                'Variable missing'                               => 'Variable fehlt',
                 'Integer required'                               => 'Integer benötigt',
                 'Integer/Float required'                         => 'Integer/Float benötigt',
-                'Profile required'                           => 'Profil benötigt',
-                'HexColor required'                          => 'HexColor benötigt',
-                'Action required'                            => 'Aktion benötigt',
-                'Separate brightness required for xy encoding' => 'Separate Helligkeit für xy-Kodierung benötigt',
-                'OK'                                         => 'OK'
+                'Profile required'                               => 'Profil benötigt',
+                'HexColor required'                              => 'HexColor benötigt',
+                'Action required'                                => 'Aktion benötigt',
+                'Separate brightness required for xy encoding'   => 'Separate Helligkeit für xy-Kodierung benötigt',
+                'OK'                                             => 'OK'
             ]
         ];
     }

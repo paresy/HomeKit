@@ -129,13 +129,13 @@ class HAPAccessoryConfigurationGarageDoorOpener
     {
         return [
             'de' => [
-                'Garage Door Opener'    => 'Garagentor',
-                'VariableID'            => 'VariablenID',
-                'Variable missing'      => 'Variable fehlt',
+                'Garage Door Opener'        => 'Garagentor',
+                'VariableID'                => 'VariablenID',
+                'Variable missing'          => 'Variable fehlt',
                 'Integer required'          => 'Integer benötigt',
-                'Profile required'      => 'Profil benötigt',
-                'Unsupported Profile'   => 'Falsches Profil',
-                'OK'                    => 'OK'
+                'Profile required'          => 'Profil benötigt',
+                'Unsupported Profile'       => 'Falsches Profil',
+                'OK'                        => 'OK'
             ]
         ];
     }

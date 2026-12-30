@@ -81,11 +81,11 @@ class HAPAccessoryConfigurationAirQualitySensor
     {
         return [
             'de' => [
-                'Air Quality Sensor'    => 'Luftgütesensor',
-                'VariableID'            => 'VariablenID',
-                'Variable missing'      => 'Variable fehlt',
+                'Air Quality Sensor'        => 'Luftgütesensor',
+                'VariableID'                => 'VariablenID',
+                'Variable missing'          => 'Variable fehlt',
                 'Integer required'          => 'Integer benötigt',
-                'OK'                    => 'OK'
+                'OK'                        => 'OK'
             ]
         ];
     }

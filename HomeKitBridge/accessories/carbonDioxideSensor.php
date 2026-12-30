@@ -87,11 +87,11 @@ class HAPAccessoryConfigurationCarbonDioxideSensor
     {
         return [
             'de' => [
-                'Carbon Dioxide Sensor'     => 'Kohlendioxid Sensor',
-                'VariableID'                => 'VariablenID',
-                'Variable missing'          => 'Variable fehlt',
+                'Carbon Dioxide Sensor'        => 'Kohlendioxid Sensor',
+                'VariableID'                   => 'VariablenID',
+                'Variable missing'             => 'Variable fehlt',
                 'Boolean required'             => 'Boolean benötigt',
-                'OK'                        => 'OK'
+                'OK'                           => 'OK'
             ]
         ];
     }

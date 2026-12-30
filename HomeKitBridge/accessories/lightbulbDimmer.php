@@ -83,13 +83,13 @@ class HAPAccessoryConfigurationLightbulbDimmer extends HAPAccessoryConfiguration
     {
         return [
             'de' => [
-                'Lightbulb (Dimmer)'    => 'Lampe (Dimmbar)',
-                'VariableID'            => 'VariablenID',
-                'Variable missing'      => 'Variable fehlt',
+                'Lightbulb (Dimmer)'        => 'Lampe (Dimmbar)',
+                'VariableID'                => 'VariablenID',
+                'Variable missing'          => 'Variable fehlt',
                 'Integer/Float required'    => 'Integer/Float benötigt',
-                'Profile required'      => 'Profil benötigt',
-                'Action required'       => 'Aktion benötigt',
-                'OK'                    => 'OK'
+                'Profile required'          => 'Profil benötigt',
+                'Action required'           => 'Aktion benötigt',
+                'OK'                        => 'OK'
             ]
         ];
     }

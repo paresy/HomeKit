@@ -87,11 +87,11 @@ class HAPAccessoryConfigurationLeakSensor
     {
         return [
             'de' => [
-                'Leak Sensor'           => 'Leckagesensor',
-                'VariableID'            => 'VariablenID',
-                'Variable missing'      => 'Variable fehlt',
+                'Leak Sensor'              => 'Leckagesensor',
+                'VariableID'               => 'VariablenID',
+                'Variable missing'         => 'Variable fehlt',
                 'Boolean required'         => 'Boolean benötigt',
-                'OK'                    => 'OK'
+                'OK'                       => 'OK'
             ]
         ];
     }

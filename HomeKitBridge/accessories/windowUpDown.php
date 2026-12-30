@@ -122,13 +122,13 @@ class HAPAccessoryConfigurationWindowUpDown
     {
         return [
             'de' => [
-                'Window (Up/Down)'      => 'Fenster (Hoch/Runter)',
-                'VariableID'            => 'VariablenID',
-                'Variable missing'      => 'Variable fehlt',
+                'Window (Up/Down)'          => 'Fenster (Hoch/Runter)',
+                'VariableID'                => 'VariablenID',
+                'Variable missing'          => 'Variable fehlt',
                 'Integer required'          => 'Integer benötigt',
-                'Profile required'      => 'Profil benötigt',
-                'Unsupported Profile'   => 'Falsches Profil',
-                'OK'                    => 'OK'
+                'Profile required'          => 'Profil benötigt',
+                'Unsupported Profile'       => 'Falsches Profil',
+                'OK'                        => 'OK'
             ]
         ];
     }

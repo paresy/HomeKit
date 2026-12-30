@@ -16,13 +16,12 @@ include_once __DIR__ . '/accessories/autoload.php';
 
 class HomeKitBridge extends DNSSDModule
 {
+    use Simulate;
     //Milliseconds to wait for a session, which another thread is using
     private const sessionTimeout = 15000;
 
     //Milliseconds to wait for the queue of changes. It is only locked for a few operations
     private const queueTimeout = 1000;
-
-    use Simulate;
     private $pairings = null;
     private $codes = null;
     private $manager = null;
@@ -240,21 +239,21 @@ class HomeKitBridge extends DNSSDModule
 
         $translations = [
             'de' => [
-                'Name'                                                                                => 'Name',
-                'ID'                                                                                  => 'ID',
-                'Port'                                                                                => 'Port',
-                'Name is required to consist only of letters and numbers!'                            => 'Name darf nur aus Buchstaben und Zahlen bestehen!',
-                'ID is not a valid MAC style address!'                                                => 'ID muss wie eine MAC Adresse aussehen!',
-                'OK!'                                                                                 => 'OK!',
-                'Pair now'                                                                            => 'Jetzt koppeln',
-                'Pair again'                                                                          => 'Erneut koppeln',
-                'Pair with HomeKit'                                                                   => 'Mit HomeKit koppeln',
-                'Scan the QR code with the camera of your iOS device or enter the setup code manually in the Home app. The code is valid for 5 minutes.' => 'Den QR-Code mit der Kamera des iOS-Geräts scannen oder den Code manuell in der Home-App eingeben. Der Code ist für maximal 5 Minuten gültig.',
+                'Name'                                                                                                                                                                                         => 'Name',
+                'ID'                                                                                                                                                                                           => 'ID',
+                'Port'                                                                                                                                                                                         => 'Port',
+                'Name is required to consist only of letters and numbers!'                                                                                                                                     => 'Name darf nur aus Buchstaben und Zahlen bestehen!',
+                'ID is not a valid MAC style address!'                                                                                                                                                         => 'ID muss wie eine MAC Adresse aussehen!',
+                'OK!'                                                                                                                                                                                          => 'OK!',
+                'Pair now'                                                                                                                                                                                     => 'Jetzt koppeln',
+                'Pair again'                                                                                                                                                                                   => 'Erneut koppeln',
+                'Pair with HomeKit'                                                                                                                                                                            => 'Mit HomeKit koppeln',
+                'Scan the QR code with the camera of your iOS device or enter the setup code manually in the Home app. The code is valid for 5 minutes.'                                                       => 'Den QR-Code mit der Kamera des iOS-Geräts scannen oder den Code manuell in der Home-App eingeben. Der Code ist für maximal 5 Minuten gültig.',
                 'Pairing again will remove the current pairing and create a new one. Only one pairing can exist at a time. To share your HomeKit devices with other people, invite them to your HomeKit home.' => 'Erneutes Koppeln entfernt die bestehende Kopplung und erstellt eine neue. Es kann immer nur eine Kopplung gleichzeitig bestehen. Um HomeKit-Geräte mit weiteren Personen zu teilen, müssen diese in das HomeKit Zuhause eingeladen werden.',
-                'These options are for experts only! Do not touch!'                                   => 'Diese Einstellungen sind nur für Experten. Nicht anfassen!',
-                'Expert options'                                                                      => 'Expertenoptionen',
-                'After changing the name please delete the old entry in the DNS-SD control'           => 'Nach einer Namensänderung muss der alte Eintrag im DNS-SD Control manuell gelöscht werden',
-                'Our parent instance (ServerSocket) is not active!'                                   => 'Die übergeordnete Instanz (ServerSocket) ist nicht aktiv!',
+                'These options are for experts only! Do not touch!'                                                                                                                                            => 'Diese Einstellungen sind nur für Experten. Nicht anfassen!',
+                'Expert options'                                                                                                                                                                               => 'Expertenoptionen',
+                'After changing the name please delete the old entry in the DNS-SD control'                                                                                                                    => 'Nach einer Namensänderung muss der alte Eintrag im DNS-SD Control manuell gelöscht werden',
+                'Our parent instance (ServerSocket) is not active!'                                                                                                                                            => 'Die übergeordnete Instanz (ServerSocket) ist nicht aktiv!',
                 // SecuritySystem
                 'Stay'   => 'Zuhause',
                 'Away'   => 'Abwesend',
@@ -468,6 +467,12 @@ class HomeKitBridge extends DNSSDModule
         return $displayCode;
     }
 
+    // This is just required for testing
+    protected function getTime(): int
+    {
+        return time();
+    }
+
     //Builds the X-HM:// setup URI which iOS devices can pair from via QR code
     private function buildSetupURI(string $setupCode, string $setupID): string
     {
@@ -482,12 +487,6 @@ class HomeKitBridge extends DNSSDModule
         $encoded = strtoupper(str_pad(base_convert(strval($payload), 10, 36), 9, '0', STR_PAD_LEFT));
 
         return 'X-HM://' . $encoded . $setupID;
-    }
-
-    // This is just required for testing
-    protected function getTime(): int
-    {
-        return time();
     }
 
     private function UpdateDNSSD(): void

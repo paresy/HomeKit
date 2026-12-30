@@ -75,7 +75,7 @@ class HomeKitLimitTest extends HomeKitBaseTest
         $accessories = [];
         for ($id = $fromID; $id <= $toID; $id++) {
             $variableID = IPS_CreateVariable(0 /* Boolean */);
-            IPS_SetVariableCustomAction($variableID, 10001); //Any valid ID will do
+            IPS_SetVariableCustomAction($variableID, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
             $accessories[] = [
                 'ID'         => $id,

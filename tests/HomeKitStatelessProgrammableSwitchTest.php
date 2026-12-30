@@ -112,7 +112,7 @@ class HomeKitStatelessProgrammableSwitchTest extends HomeKitBaseTest
         $buttonID = IPS_CreateVariable(1 /* Integer */);
 
         $switchID = IPS_CreateVariable(0 /* Boolean */);
-        IPS_SetVariableCustomAction($switchID, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($switchID, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         IPS_SetProperty($bridgeID, 'Accessories', json_encode([
             ['ID' => 1, 'Type' => 'StatelessProgrammableSwitch', 'Name' => 'Button', 'VariableID' => $buttonID],

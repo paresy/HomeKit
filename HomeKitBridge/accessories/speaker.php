@@ -117,13 +117,13 @@ class HAPAccessoryConfigurationSpeaker
     {
         return [
             'de' => [
-                'Speaker'               => 'Lautsprecher',
-                'MuteID'                => 'MuteID',
-                'VolumeID'              => 'VolumeID',
-                'Variable missing'      => 'Variable fehlt',
+                'Speaker'                  => 'Lautsprecher',
+                'MuteID'                   => 'MuteID',
+                'VolumeID'                 => 'VolumeID',
+                'Variable missing'         => 'Variable fehlt',
                 'Boolean required'         => 'Boolean benötigt',
-                'Action required'       => 'Aktion benötigt',
-                'OK'                    => 'OK'
+                'Action required'          => 'Aktion benötigt',
+                'OK'                       => 'OK'
             ]
         ];
     }
