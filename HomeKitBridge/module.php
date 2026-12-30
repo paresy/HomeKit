@@ -33,10 +33,18 @@ class HomeKitBridge extends DNSSDModule
 
         //Prepare a few basics
         $this->pairings = new HomeKitPairings(
-            $this->InstanceID,
             function ($Message, $Data, $Type)
             {
                 $this->SendDebug($Message, $Data, $Type);
+            },
+            function ()
+            {
+                return json_decode($this->ReadAttributeString('Pairings'), true);
+            },
+            function ($Pairings)
+            {
+                $this->WriteAttributeString('Pairings', json_encode($Pairings));
+                $this->onPairingsChanged();
             }
         );
         $this->codes = new HomeKitCodes(
@@ -81,8 +89,9 @@ class HomeKitBridge extends DNSSDModule
         $this->RegisterPropertyString('BridgeName', 'Symcon');
         $this->RegisterPropertyInteger('BridgePort', 34587);
 
-        $this->RegisterPropertyString('AccessoryKeyPair', bin2hex(sodium_crypto_sign_keypair()));
-        $this->RegisterPropertyString('Pairings', '[]');
+        //Long term key pair of the bridge and the controllers paired with it. Both are no user configuration
+        $this->RegisterAttributeString('AccessoryKeyPair', bin2hex(sodium_crypto_sign_keypair()));
+        $this->RegisterAttributeString('Pairings', '[]');
 
         //Advertised as s#. Incremented when the state changes while no controller is connected
         $this->RegisterAttributeInteger('CurrentStateNumber', 1);
@@ -123,7 +132,7 @@ class HomeKitBridge extends DNSSDModule
         parent::Migrate($JSONData);
 
         //Merges the legacy per-type accessory properties into the unified 'Accessories' property
-        //and moves the configuration number into an attribute
+        //and moves the configuration number, the key pair and the pairings into attributes
         $persistence = HomeKitManager::migratePersistence(json_decode($JSONData, true));
 
         if ($persistence === null) {
@@ -155,21 +164,31 @@ class HomeKitBridge extends DNSSDModule
     {
         $hasPairings = $this->pairings->hasPairings();
 
-        $pairButton = [
-            'type'    => 'Button',
-            'caption' => $hasPairings ? 'Pair again' : 'Pair now',
-            'onClick' => 'HK_RestartPairing($id);'
+        //Two buttons, as only the visibility can be switched while the form is open (see onPairingsChanged)
+        $pairButtons = [
+            [
+                'type'    => 'Button',
+                'name'    => 'PairNow',
+                'caption' => 'Pair now',
+                'visible' => !$hasPairings,
+                'onClick' => 'HK_RestartPairing($id);'
+            ],
+            [
+                'type'    => 'Button',
+                'name'    => 'PairAgain',
+                'caption' => 'Pair again',
+                'visible' => $hasPairings,
+                'confirm' => 'Pairing again will remove the current pairing and create a new one. Only one pairing can exist at a time. To share your HomeKit devices with other people, invite them to your HomeKit home.',
+                'onClick' => 'HK_RestartPairing($id);'
+            ]
         ];
-
-        if ($hasPairings) {
-            $pairButton['confirm'] = 'Pairing again will remove the current pairing and create a new one. Only one pairing can exist at a time. To share your HomeKit devices with other people, invite them to your HomeKit home.';
-        }
 
         $dnssd = [
             [
                 'type'  => 'RowLayout',
                 'items' => [
-                    $pairButton,
+                    $pairButtons[0],
+                    $pairButtons[1],
                     [
                         'type'    => 'Label',
                         'caption' => '',
@@ -443,11 +462,9 @@ class HomeKitBridge extends DNSSDModule
         }
         $this->WriteAttributeString('SetupID', $setupID);
 
-        //Remove all pairings before staring the pairing process
+        //Remove all pairings before starting the pairing process
+        //This announces that we are fresh and ready to go, including the new setup ID
         $this->pairings->clearPairings();
-
-        //Update DNSSD to announce we are fresh and ready to go
-        $this->UpdateDNSSD();
 
         //Only generate new setup code when required
         $setupCode = $this->codes->getSetupCode();
@@ -571,7 +588,7 @@ class HomeKitBridge extends DNSSDModule
             $this->codes,
             $this->manager,
             $this->ReadPropertyString('BridgeID'),
-            hex2bin($this->ReadPropertyString('AccessoryKeyPair')),
+            hex2bin($this->ReadAttributeString('AccessoryKeyPair')),
             $data,
             function ($Identifier)
             {
@@ -708,6 +725,24 @@ class HomeKitBridge extends DNSSDModule
         }
 
         return false;
+    }
+
+    //Called whenever a pairing was added or removed
+    private function onPairingsChanged(): void
+    {
+
+        //The pairing status (sf) is part of the TXT records
+        $this->announce();
+
+        //Reloading the form would close the pairing popup right after it was opened
+        $hasPairings = $this->pairings->hasPairings();
+        $this->UpdateFormField('PairNow', 'visible', !$hasPairings);
+        $this->UpdateFormField('PairAgain', 'visible', $hasPairings);
+
+        //The popup is not required anymore once a controller completed the pairing
+        if ($hasPairings) {
+            $this->UpdateFormField('PairingAlert', 'visible', false);
+        }
     }
 
     private function announce(): void
