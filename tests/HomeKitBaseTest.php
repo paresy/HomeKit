@@ -33,6 +33,11 @@ class HomeKitBaseTest extends TestCase
         parent::setUp();
     }
 
+    public function testNop(): void
+    {
+        $this->assertTrue(true);
+    }
+
     //The console creates the ServerSocket based on GetCompatibleParents. Tests have to do this themselves
     protected function createBridge(): int
     {
@@ -79,10 +84,5 @@ class HomeKitBaseTest extends TestCase
     protected function getBridgeManager(int $bridgeID): HomeKitManager
     {
         return (new ReflectionProperty('HomeKitBridge', 'manager'))->getValue(IPS\InstanceManager::getInstanceInterface($bridgeID));
-    }
-
-    public function testNop(): void
-    {
-        $this->assertTrue(true);
     }
 }

@@ -11,12 +11,12 @@ class HomeKitThermostatTest extends HomeKitBaseTest
         $bridgeID = IPS_CreateInstance($this->bridgeModuleID);
 
         $thid = IPS_CreateVariable(1 /* Integer */); //TargetHeatingCoolingStateID
-        IPS_SetVariableCustomAction($thid, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($thid, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         $ctid = IPS_CreateVariable(2 /* Float */); //CurrentTemperatureID
 
         $ttid = IPS_CreateVariable(2 /* Float */); //TargetTemperatureID
-        IPS_SetVariableCustomAction($ttid, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($ttid, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         IPS_SetProperty($bridgeID, 'Accessories', json_encode([
             [

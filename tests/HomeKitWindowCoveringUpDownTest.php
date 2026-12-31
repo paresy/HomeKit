@@ -18,7 +18,7 @@ class HomeKitWindowCoveringUpDownTest extends HomeKitBaseTest
         }
 
         IPS_SetVariableCustomProfile($vid, '~ShutterMoveStop');
-        IPS_SetVariableCustomAction($vid, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($vid, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         IPS_SetProperty($bridgeID, 'Accessories', json_encode([
             [

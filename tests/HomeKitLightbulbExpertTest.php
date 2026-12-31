@@ -11,7 +11,7 @@ class HomeKitLightbulbExpertTest extends HomeKitBaseTest
         $bridgeID = IPS_CreateInstance($this->bridgeModuleID);
 
         $sid = IPS_CreateVariable(0 /* Boolean */);
-        IPS_SetVariableCustomAction($sid, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($sid, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         $hid = IPS_CreateVariable(1 /* Integer */);
 
@@ -22,7 +22,7 @@ class HomeKitLightbulbExpertTest extends HomeKitBaseTest
         }
 
         IPS_SetVariableCustomProfile($hid, '~Intensity.100'); //Any valid profile will do
-        IPS_SetVariableCustomAction($hid, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($hid, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         IPS_SetProperty($bridgeID, 'Accessories', json_encode([
             [
@@ -72,7 +72,7 @@ class HomeKitLightbulbExpertTest extends HomeKitBaseTest
         $bridgeID = IPS_CreateInstance($this->bridgeModuleID);
 
         $sid = IPS_CreateVariable(0 /* Boolean */);
-        IPS_SetVariableCustomAction($sid, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($sid, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         $hid = IPS_CreateVariable(1 /* Integer */); //Neither profile nor action
 

@@ -242,10 +242,10 @@ class HomeKitManager
     {
         $translations = [
             'de' => [
-                'Accessories'      => 'Geräte',
-                'Type'             => 'Typ',
-                'Unsupported type' => 'Unbekannter Typ',
-                'Limit exceeded'   => 'Limit überschritten',
+                'Accessories'                                                                                                                     => 'Geräte',
+                'Type'                                                                                                                            => 'Typ',
+                'Unsupported type'                                                                                                                => 'Unbekannter Typ',
+                'Limit exceeded'                                                                                                                  => 'Limit überschritten',
                 'HomeKit supports at most 149 accessories per bridge. Accessories with the status "Limit exceeded" are not available in HomeKit.' => 'HomeKit unterstützt maximal 149 Geräte pro Bridge. Geräte mit dem Status "Limit überschritten" sind in HomeKit nicht verfügbar.'
             ]
         ];

@@ -85,11 +85,11 @@ class HAPAccessoryConfigurationContactSensor
     {
         return [
             'de' => [
-                'Contact Sensor'       => 'Kontaktsensor',
-                'VariableID'           => 'VariablenID',
-                'Variable missing'     => 'Variable fehlt',
+                'Contact Sensor'          => 'Kontaktsensor',
+                'VariableID'              => 'VariablenID',
+                'Variable missing'        => 'Variable fehlt',
                 'Boolean required'        => 'Boolean benötigt',
-                'OK'                   => 'OK'
+                'OK'                      => 'OK'
             ]
         ];
     }

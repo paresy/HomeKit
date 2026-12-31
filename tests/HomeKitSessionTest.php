@@ -220,7 +220,11 @@ class HomeKitSessionTest extends HomeKitBaseTest
 
         $colorID = IPS_CreateVariable(1 /* Integer */);
         IPS_SetVariableCustomProfile($colorID, '~HexColor');
-        IPS_SetVariableCustomAction($colorID, 10001); //Not a valid action. Running it fails
+
+        //Running this action fails
+        $failingID = IPS_CreateScript(0 /* PHP */);
+        IPS_SetScriptContent($failingID, '<?php throw new Exception(\'Failed\');');
+        IPS_SetVariableCustomAction($colorID, $failingID);
 
         $lampID = IPS_CreateVariable(0 /* Boolean */);
         IPS_SetVariableCustomAction($lampID, $this->createRecorderScript());

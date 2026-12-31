@@ -102,13 +102,13 @@ class HAPAccessoryConfigurationWindowCoveringPosition
     {
         return [
             'de' => [
-                'Window Covering (Position)'     => 'Rollladen/Jalousie (Position)',
-                'VariableID'                     => 'VariablenID',
-                'Variable missing'               => 'Variable fehlt',
+                'Window Covering (Position)'         => 'Rollladen/Jalousie (Position)',
+                'VariableID'                         => 'VariablenID',
+                'Variable missing'                   => 'Variable fehlt',
                 'Integer/Float required'             => 'Integer/Float benötigt',
-                'Profile required'               => 'Profil benötigt',
-                'Action required'                => 'Aktion benötigt',
-                'OK'                             => 'OK'
+                'Profile required'                   => 'Profil benötigt',
+                'Action required'                    => 'Aktion benötigt',
+                'OK'                                 => 'OK'
             ]
         ];
     }

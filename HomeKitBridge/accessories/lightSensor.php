@@ -81,11 +81,11 @@ class HAPAccessoryConfigurationLightSensor
     {
         return [
             'de' => [
-                'Light Sensor'          => 'Helligkeitssensor',
-                'VariableID'            => 'VariablenID',
-                'Variable missing'      => 'Variable fehlt',
+                'Light Sensor'              => 'Helligkeitssensor',
+                'VariableID'                => 'VariablenID',
+                'Variable missing'          => 'Variable fehlt',
                 'Integer/Float required'    => 'Integer/Float benötigt',
-                'OK'                    => 'OK'
+                'OK'                        => 'OK'
             ]
         ];
     }

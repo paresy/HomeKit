@@ -107,13 +107,13 @@ class HAPAccessoryConfigurationFan
     {
         return [
             'de' => [
-                'Fan'                   => 'Lüfter',
-                'VariableID'            => 'VariablenID',
-                'Variable missing'      => 'Variable fehlt',
+                'Fan'                       => 'Lüfter',
+                'VariableID'                => 'VariablenID',
+                'Variable missing'          => 'Variable fehlt',
                 'Integer/Float required'    => 'Integer/Float benötigt',
-                'Profile required'      => 'Profil benötigt',
-                'Action required'       => 'Aktion benötigt',
-                'OK'                    => 'OK'
+                'Profile required'          => 'Profil benötigt',
+                'Action required'           => 'Aktion benötigt',
+                'OK'                        => 'OK'
             ]
         ];
     }

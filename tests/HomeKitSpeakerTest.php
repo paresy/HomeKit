@@ -12,7 +12,7 @@ class HomeKitSpeakerTest extends HomeKitBaseTest
 
         $mid = IPS_CreateVariable(0 /* Boolean */);
 
-        IPS_SetVariableCustomAction($mid, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($mid, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         $vid = IPS_CreateVariable(1 /* Integer */);
 
@@ -23,7 +23,7 @@ class HomeKitSpeakerTest extends HomeKitBaseTest
         }
 
         IPS_SetVariableCustomProfile($vid, '~Intensity.100'); //Any valid profile will do
-        IPS_SetVariableCustomAction($vid, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($vid, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         IPS_SetProperty($bridgeID, 'Accessories', json_encode([
             [
