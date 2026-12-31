@@ -73,6 +73,68 @@ class HomeKitMigrationTest extends HomeKitBaseTest
         $this->assertEquals(array_merge($base, $accessory), $bridgeInterface->DebugAccessories());
     }
 
+    public function testKeyPairAndPairingsMoveIntoAttributes(): void
+    {
+        $bridgeID = IPS_CreateInstance($this->bridgeModuleID);
+
+        $bridgeInterface = IPS\InstanceManager::getInstanceInterface($bridgeID);
+
+        $keyPair = bin2hex(sodium_crypto_sign_keypair());
+        $pairings = json_encode([
+            'D8B4A6C0-0000-4000-8000-000000000001' => [
+                'publicKey'   => str_repeat('ab', 32),
+                'permissions' => 1
+            ]
+        ]);
+
+        //Stage the persistence of a module version, which kept both inside properties
+        $bridgeInterface->ApplyPersistence([
+            'configuration' => [
+                'AccessoryKeyPair' => $keyPair,
+                'Pairings'         => $pairings
+            ]
+        ]);
+
+        $this->assertTrue(IPS\InstanceManager::migrateInstance($bridgeID));
+
+        //An existing pairing survives the update, as the bridge keeps its identity and its controllers
+        $persistence = $bridgeInterface->GetPersistence();
+        $this->assertArrayNotHasKey('AccessoryKeyPair', $persistence['configuration']);
+        $this->assertArrayNotHasKey('Pairings', $persistence['configuration']);
+        $this->assertEquals($keyPair, $persistence['attributes']['AccessoryKeyPair']);
+        $this->assertEquals($pairings, $persistence['attributes']['Pairings']);
+
+        //A second migration is a no-op
+        $this->assertFalse(IPS\InstanceManager::migrateInstance($bridgeID));
+
+        //The form offers to pair again
+        $this->assertEquals(['PairNow' => false, 'PairAgain' => true], $this->getPairButtons($bridgeID));
+    }
+
+    public function testPairingDoesNotModifyProperties(): void
+    {
+        $bridgeID = $this->createBridge();
+
+        $bridgeInterface = IPS\InstanceManager::getInstanceInterface($bridgeID);
+
+        $configuration = $bridgeInterface->GetConfiguration();
+        $this->assertArrayNotHasKey('AccessoryKeyPair', json_decode($configuration, true));
+        $this->assertArrayNotHasKey('Pairings', json_decode($configuration, true));
+        $this->assertEquals(['PairNow' => true, 'PairAgain' => false], $this->getPairButtons($bridgeID));
+
+        $controller = $this->pairBridge($bridgeID);
+
+        //The pairing is stored without touching the configuration
+        $this->assertEquals($configuration, $bridgeInterface->GetConfiguration());
+        $this->assertEquals([$controller->getControllerID()], array_keys(json_decode($this->getBridgeAttribute($bridgeID, 'Pairings'), true)));
+        $this->assertEquals(['PairNow' => false, 'PairAgain' => true], $this->getPairButtons($bridgeID));
+
+        //Restarting the pairing removes it again
+        $bridgeInterface->RestartPairing();
+        $this->assertEquals('[]', $this->getBridgeAttribute($bridgeID, 'Pairings'));
+        $this->assertEquals(['PairNow' => true, 'PairAgain' => false], $this->getPairButtons($bridgeID));
+    }
+
     public function testApplyChangesDoesNotModifyProperties(): void
     {
         $bridgeID = IPS_CreateInstance($this->bridgeModuleID);
@@ -105,5 +167,23 @@ class HomeKitMigrationTest extends HomeKitBaseTest
         //The first accessory of a fresh install gets ID 1, which becomes aid 2 next to the bridge
         $aids = array_column($bridgeInterface->DebugAccessories(), 'aid');
         $this->assertEquals([1, 2], $aids);
+    }
+
+    //Visibility of the pair buttons inside the configuration form
+    private function getPairButtons(int $bridgeID): array
+    {
+        $buttons = [];
+        $collect = function (array $items) use (&$collect, &$buttons)
+        {
+            foreach ($items as $item) {
+                if (in_array($item['name'] ?? '', ['PairNow', 'PairAgain'])) {
+                    $buttons[$item['name']] = $item['visible'];
+                }
+                $collect($item['items'] ?? []);
+            }
+        };
+        $collect(json_decode(IPS_GetConfigurationForm($bridgeID), true)['elements']);
+
+        return $buttons;
     }
 }
