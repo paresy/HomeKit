@@ -174,7 +174,7 @@ class HomeKitTestController
     }
 
     //A second connection of the same controller, e.g. another device of the same user
-    public function connectAgain(int $clientPort): HomeKitTestController
+    public function connectAgain(int $clientPort): self
     {
         $controller = clone $this;
         $controller->pairVerify($clientPort);

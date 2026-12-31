@@ -87,11 +87,11 @@ class HAPAccessoryConfigurationSmokeSensor
     {
         return [
             'de' => [
-                'Smoke Sensor'         => 'Rauchmelder',
-                'VariableID'           => 'VariablenID',
-                'Variable missing'     => 'Variable fehlt',
+                'Smoke Sensor'            => 'Rauchmelder',
+                'VariableID'              => 'VariablenID',
+                'Variable missing'        => 'Variable fehlt',
                 'Boolean required'        => 'Boolean benötigt',
-                'OK'                   => 'OK'
+                'OK'                      => 'OK'
             ]
         ];
     }

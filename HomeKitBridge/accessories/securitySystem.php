@@ -143,14 +143,14 @@ class HAPAccessoryConfigurationSecuritySystem
     {
         return [
             'de' => [
-                'Security System'     => 'Sicherheitssystem',
-                'VariableID'          => 'VariablenID',
-                'AlarmID (optional)'  => 'AlarmID (Optional)',
-                'Variable missing'    => 'Variable fehlt',
+                'Security System'         => 'Sicherheitssystem',
+                'VariableID'              => 'VariablenID',
+                'AlarmID (optional)'      => 'AlarmID (Optional)',
+                'Variable missing'        => 'Variable fehlt',
                 'Integer required'        => 'Integer benötigt',
-                'Profile required'    => 'Profil benötigt',
-                'Unsupported Profile' => 'Falsches Profil',
-                'OK'                  => 'OK',
+                'Profile required'        => 'Profil benötigt',
+                'Unsupported Profile'     => 'Falsches Profil',
+                'OK'                      => 'OK',
             ]
         ];
     }

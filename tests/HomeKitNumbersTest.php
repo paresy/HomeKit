@@ -184,7 +184,7 @@ class HomeKitNumbersTest extends HomeKitBaseTest
         $bridgeID = $this->createBridge();
 
         $variableID = IPS_CreateVariable(0 /* Boolean */);
-        IPS_SetVariableCustomAction($variableID, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($variableID, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         $this->setAccessories($bridgeID, [
             ['ID' => 1, 'Type' => 'LightbulbSwitch', 'Name' => 'Test', 'VariableID' => $variableID]
@@ -192,7 +192,6 @@ class HomeKitNumbersTest extends HomeKitBaseTest
 
         return [$bridgeID, $variableID];
     }
-
 
     private function setAccessories(int $bridgeID, array $accessories): void
     {
@@ -204,7 +203,6 @@ class HomeKitNumbersTest extends HomeKitBaseTest
     {
         $this->updateVariable($bridgeID, $variableID, $value);
     }
-
 
     private function setAttribute(int $bridgeID, string $name, $value): void
     {

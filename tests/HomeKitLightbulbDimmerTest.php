@@ -19,7 +19,7 @@ class HomeKitLightbulbDimmerTest extends HomeKitBaseTest
         }
 
         IPS_SetVariableCustomProfile($vid, '~Intensity.100'); //Any valid profile will do
-        IPS_SetVariableCustomAction($vid, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($vid, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         IPS_SetProperty($bridgeID, 'Accessories', json_encode([
             [
@@ -69,7 +69,7 @@ class HomeKitLightbulbDimmerTest extends HomeKitBaseTest
 
         $vid = IPS_CreateVariable(1 /* Integer */);
         IPS_SetVariableCustomPresentation($vid, ['PRESENTATION' => VARIABLE_PRESENTATION_VALUE_PRESENTATION]);
-        IPS_SetVariableCustomAction($vid, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($vid, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         IPS_SetProperty($bridgeID, 'Accessories', json_encode([
             ['ID' => 1, 'Type' => 'LightbulbDimmer', 'Name' => 'Test', 'VariableID' => $vid]

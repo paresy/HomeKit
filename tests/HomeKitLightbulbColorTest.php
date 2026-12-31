@@ -13,7 +13,7 @@ class HomeKitLightbulbColorTest extends HomeKitBaseTest
         $vid = IPS_CreateVariable(1 /* Integer */);
 
         IPS_SetVariableCustomProfile($vid, '~HexColor');
-        IPS_SetVariableCustomAction($vid, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($vid, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         IPS_SetProperty($bridgeID, 'Accessories', json_encode([
             [

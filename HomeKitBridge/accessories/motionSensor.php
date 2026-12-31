@@ -83,11 +83,11 @@ class HAPAccessoryConfigurationMotionSensor
     {
         return [
             'de' => [
-                'Motion Sensor'         => 'Bewegungsmelder',
-                'VariableID'            => 'VariablenID',
-                'Variable missing'      => 'Variable fehlt',
+                'Motion Sensor'            => 'Bewegungsmelder',
+                'VariableID'               => 'VariablenID',
+                'Variable missing'         => 'Variable fehlt',
                 'Boolean required'         => 'Boolean benötigt',
-                'OK'                    => 'OK'
+                'OK'                       => 'OK'
             ]
         ];
     }

@@ -12,14 +12,8 @@ class HomeKitWindowCoveringPositionTest extends HomeKitBaseTest
 
         $vid = IPS_CreateVariable(1 /* Integer */);
 
-        //Currently stubs do not provide default profiles
-        if (!IPS_VariableProfileExists('~ShutterPosition')) {
-            IPS_CreateVariableProfile('~ShutterPosition', 1 /* Integer */);
-            IPS_SetVariableProfileValues('~ShutterPosition', 0, 100, 0);
-        }
-
-        IPS_SetVariableCustomProfile($vid, '~ShutterPosition');
-        IPS_SetVariableCustomAction($vid, 10001); //Any valid ID will do
+        IPS_SetVariableCustomProfile($vid, '~ShutterPosition.100');
+        IPS_SetVariableCustomAction($vid, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         IPS_SetProperty($bridgeID, 'Accessories', json_encode([
             [

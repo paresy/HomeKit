@@ -80,12 +80,12 @@ class HAPAccessoryConfigurationSwitch
     {
         return [
             'de' => [
-                'Switch'                => 'Zwischenstecker',
-                'VariableID'            => 'VariablenID',
-                'Variable missing'      => 'Variable fehlt',
+                'Switch'                   => 'Zwischenstecker',
+                'VariableID'               => 'VariablenID',
+                'Variable missing'         => 'Variable fehlt',
                 'Boolean required'         => 'Boolean benötigt',
-                'Action required'       => 'Aktion benötigt',
-                'OK'                    => 'OK'
+                'Action required'          => 'Aktion benötigt',
+                'OK'                       => 'OK'
             ]
         ];
     }

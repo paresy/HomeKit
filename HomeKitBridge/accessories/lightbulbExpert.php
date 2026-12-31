@@ -113,15 +113,15 @@ class HAPAccessoryConfigurationLightbulbExpert extends HAPAccessoryConfiguration
     {
         return [
             'de' => [
-                'Lightbulb (Expert)'               => 'Lampe (Experte)',
-                'StateID'                          => 'StatusID',
-                'BrightnessID'                     => 'HelligkeitsID',
-                'Variable StateID missing'         => 'Variable StatusID fehlt',
-                'Variable BrightnessID missing'    => 'Variable HelligkeitsID fehlt',
+                'Lightbulb (Expert)'                   => 'Lampe (Experte)',
+                'StateID'                              => 'StatusID',
+                'BrightnessID'                         => 'HelligkeitsID',
+                'Variable StateID missing'             => 'Variable StatusID fehlt',
+                'Variable BrightnessID missing'        => 'Variable HelligkeitsID fehlt',
                 'Integer/Float required'               => 'Integer/Float benötigt',
-                'Profile required'                 => 'Profil benötigt',
-                'Action required'                  => 'Aktion benötigt',
-                'OK'                               => 'OK'
+                'Profile required'                     => 'Profil benötigt',
+                'Action required'                      => 'Aktion benötigt',
+                'OK'                                   => 'OK'
             ]
         ];
     }

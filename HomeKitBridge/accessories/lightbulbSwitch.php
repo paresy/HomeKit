@@ -80,12 +80,12 @@ class HAPAccessoryConfigurationLightbulbSwitch
     {
         return [
             'de' => [
-                'Lightbulb (Switch)'    => 'Lampe (Schaltbar)',
-                'VariableID'            => 'VariablenID',
-                'Variable missing'      => 'Variable fehlt',
+                'Lightbulb (Switch)'       => 'Lampe (Schaltbar)',
+                'VariableID'               => 'VariablenID',
+                'Variable missing'         => 'Variable fehlt',
                 'Boolean required'         => 'Boolean benötigt',
-                'Action required'       => 'Aktion benötigt',
-                'OK'                    => 'OK'
+                'Action required'          => 'Aktion benötigt',
+                'OK'                       => 'OK'
             ]
         ];
     }

@@ -19,7 +19,7 @@ class HomeKitMigrationTest extends HomeKitBaseTest
 
         $colorID = IPS_CreateVariable(1 /* Integer */);
         IPS_SetVariableCustomProfile($colorID, '~HexColor');
-        IPS_SetVariableCustomAction($colorID, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($colorID, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         $bridgeInterface = IPS\InstanceManager::getInstanceInterface($bridgeID);
 
@@ -78,7 +78,7 @@ class HomeKitMigrationTest extends HomeKitBaseTest
         $bridgeID = IPS_CreateInstance($this->bridgeModuleID);
 
         $boolID = IPS_CreateVariable(0 /* Boolean */);
-        IPS_SetVariableCustomAction($boolID, 10001); //Any valid ID will do
+        IPS_SetVariableCustomAction($boolID, IPS_CreateScript(0 /* PHP */)); //Any valid script will do
 
         IPS_SetProperty($bridgeID, 'Accessories', json_encode([
             [

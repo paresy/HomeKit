@@ -82,11 +82,11 @@ class HAPAccessoryConfigurationStatelessProgrammableSwitch
     {
         return [
             'de' => [
-                'Stateless Programmable Switch'                => 'Zustandsloser programmierbarer Schalter',
-                'VariableID'                                   => 'VariablenID',
-                'Variable missing'                             => 'Variable fehlt',
+                'Stateless Programmable Switch'                    => 'Zustandsloser programmierbarer Schalter',
+                'VariableID'                                       => 'VariablenID',
+                'Variable missing'                                 => 'Variable fehlt',
                 'Integer required'                                 => 'Integer benötigt',
-                'OK'                                           => 'OK'
+                'OK'                                               => 'OK'
             ]
         ];
     }

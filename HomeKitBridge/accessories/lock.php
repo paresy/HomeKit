@@ -109,12 +109,12 @@ class HAPAccessoryConfigurationLock
     {
         return [
             'de' => [
-                'Lock'                  => 'Schloss',
-                'VariableID'            => 'VariablenID',
-                'Variable missing'      => 'Variable fehlt',
+                'Lock'                     => 'Schloss',
+                'VariableID'               => 'VariablenID',
+                'Variable missing'         => 'Variable fehlt',
                 'Boolean required'         => 'Boolean benötigt',
-                'Action required'       => 'Aktion benötigt',
-                'OK'                    => 'OK'
+                'Action required'          => 'Aktion benötigt',
+                'OK'                       => 'OK'
             ]
         ];
     }

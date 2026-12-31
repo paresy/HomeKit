@@ -81,11 +81,11 @@ class HAPAccessoryConfigurationTemperatureSensor
     {
         return [
             'de' => [
-                'Temperature Sensor'    => 'Temperatursensor',
-                'VariableID'            => 'VariablenID',
-                'Variable missing'      => 'Variable fehlt',
+                'Temperature Sensor'        => 'Temperatursensor',
+                'VariableID'                => 'VariablenID',
+                'Variable missing'          => 'Variable fehlt',
                 'Integer/Float required'    => 'Integer/Float benötigt',
-                'OK'                    => 'OK'
+                'OK'                        => 'OK'
             ]
         ];
     }

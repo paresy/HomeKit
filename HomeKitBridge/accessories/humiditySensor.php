@@ -81,11 +81,11 @@ class HAPAccessoryConfigurationHumiditySensor
     {
         return [
             'de' => [
-                'Humidity Sensor'       => 'Feuchtigkeitssensor',
-                'VariableID'            => 'VariablenID',
-                'Variable missing'      => 'Variable fehlt',
+                'Humidity Sensor'           => 'Feuchtigkeitssensor',
+                'VariableID'                => 'VariablenID',
+                'Variable missing'          => 'Variable fehlt',
                 'Integer/Float required'    => 'Integer/Float benötigt',
-                'OK'                    => 'OK'
+                'OK'                        => 'OK'
             ]
         ];
     }
