@@ -95,20 +95,43 @@ class HomeKitMigrationTest extends HomeKitBaseTest
             ]
         ]);
 
-        $this->assertTrue(IPS\InstanceManager::migrateInstance($bridgeID));
+        //The kernel only persists the configuration of a migration. Therefore, both values have to stay
+        //inside the configuration until ApplyChanges wrote them into the attributes
+        $this->assertFalse(IPS\InstanceManager::migrateInstance($bridgeID));
+        $persistence = $bridgeInterface->GetPersistence();
+        $this->assertEquals($keyPair, $persistence['configuration']['AccessoryKeyPair']);
+        $this->assertEquals($pairings, $persistence['configuration']['Pairings']);
+        $this->assertNotEquals($keyPair, $persistence['attributes']['AccessoryKeyPair']);
 
         //An existing pairing survives the update, as the bridge keeps its identity and its controllers
-        $persistence = $bridgeInterface->GetPersistence();
-        $this->assertArrayNotHasKey('AccessoryKeyPair', $persistence['configuration']);
-        $this->assertArrayNotHasKey('Pairings', $persistence['configuration']);
-        $this->assertEquals($keyPair, $persistence['attributes']['AccessoryKeyPair']);
-        $this->assertEquals($pairings, $persistence['attributes']['Pairings']);
-
-        //A second migration is a no-op
-        $this->assertFalse(IPS\InstanceManager::migrateInstance($bridgeID));
+        IPS_ApplyChanges($bridgeID);
+        $this->assertEquals($keyPair, $this->getBridgeAttribute($bridgeID, 'AccessoryKeyPair'));
+        $this->assertEquals(json_decode($pairings, true), json_decode($this->getBridgeAttribute($bridgeID, 'Pairings'), true));
 
         //The form offers to pair again
         $this->assertEquals(['PairNow' => false, 'PairAgain' => true], $this->getPairButtons($bridgeID));
+
+        //Pairings changed afterwards are not overwritten by the legacy property
+        $persistence = $bridgeInterface->GetPersistence();
+        $persistence['attributes']['Pairings'] = '[]';
+        $bridgeInterface->ApplyPersistence($persistence);
+        IPS_ApplyChanges($bridgeID);
+        $this->assertEquals('[]', $this->getBridgeAttribute($bridgeID, 'Pairings'));
+        $this->assertEquals($keyPair, $this->getBridgeAttribute($bridgeID, 'AccessoryKeyPair'));
+
+        //The next start empties the legacy properties, as the attributes reached the persistence
+        $this->assertTrue(IPS\InstanceManager::migrateInstance($bridgeID));
+        $persistence = $bridgeInterface->GetPersistence();
+        $this->assertEquals('', $persistence['configuration']['AccessoryKeyPair']);
+        $this->assertEquals('', $persistence['configuration']['Pairings']);
+        $this->assertEquals($keyPair, $persistence['attributes']['AccessoryKeyPair']);
+
+        IPS_ApplyChanges($bridgeID);
+        $this->assertEquals($keyPair, $this->getBridgeAttribute($bridgeID, 'AccessoryKeyPair'));
+        $this->assertEquals('[]', $this->getBridgeAttribute($bridgeID, 'Pairings'));
+
+        //A further migration is a no-op
+        $this->assertFalse(IPS\InstanceManager::migrateInstance($bridgeID));
     }
 
     public function testPairingDoesNotModifyProperties(): void
@@ -118,8 +141,8 @@ class HomeKitMigrationTest extends HomeKitBaseTest
         $bridgeInterface = IPS\InstanceManager::getInstanceInterface($bridgeID);
 
         $configuration = $bridgeInterface->GetConfiguration();
-        $this->assertArrayNotHasKey('AccessoryKeyPair', json_decode($configuration, true));
-        $this->assertArrayNotHasKey('Pairings', json_decode($configuration, true));
+        $this->assertEquals('', json_decode($configuration, true)['AccessoryKeyPair']);
+        $this->assertEquals('', json_decode($configuration, true)['Pairings']);
         $this->assertEquals(['PairNow' => true, 'PairAgain' => false], $this->getPairButtons($bridgeID));
 
         $controller = $this->pairBridge($bridgeID);

@@ -92,6 +92,10 @@ class HomeKitBridge extends DNSSDModule
         $this->RegisterAttributeString('AccessoryKeyPair', bin2hex(sodium_crypto_sign_keypair()));
         $this->RegisterAttributeString('Pairings', '[]');
 
+        //Previous versions kept both inside properties. ApplyChanges copies them into the attributes
+        $this->RegisterPropertyString('AccessoryKeyPair', '');
+        $this->RegisterPropertyString('Pairings', '');
+
         //Advertised as s#. Incremented when the state changes while no controller is connected
         $this->RegisterAttributeInteger('CurrentStateNumber', 1);
 
@@ -131,7 +135,7 @@ class HomeKitBridge extends DNSSDModule
         parent::Migrate($JSONData);
 
         //Merges the legacy per-type accessory properties into the unified 'Accessories' property
-        //and moves the configuration number, the key pair and the pairings into attributes
+        //and moves the configuration number into its attribute
         $persistence = HomeKitManager::migratePersistence(json_decode($JSONData, true));
 
         if ($persistence === null) {
@@ -414,6 +418,9 @@ class HomeKitBridge extends DNSSDModule
 
         // Diese Zeile nicht löschen
         parent::ApplyChanges();
+
+        // Keep the identity and the controllers of a bridge, which was paired with a previous version
+        $this->migrateLegacyPairing();
 
         // Remove all References
         // updateAccessories will register the new ones
@@ -727,6 +734,21 @@ class HomeKitBridge extends DNSSDModule
     }
 
     //Called whenever a pairing was added or removed
+    private function migrateLegacyPairing(): void
+    {
+        $keyPair = $this->ReadPropertyString('AccessoryKeyPair');
+
+        //Nothing to migrate or already migrated. Migrate will empty the properties on the next start
+        if (($keyPair === '') || ($keyPair === $this->ReadAttributeString('AccessoryKeyPair'))) {
+            return;
+        }
+
+        $this->WriteAttributeString('AccessoryKeyPair', $keyPair);
+
+        $pairings = json_decode($this->ReadPropertyString('Pairings'), true);
+        $this->WriteAttributeString('Pairings', json_encode(is_array($pairings) ? $pairings : []));
+    }
+
     private function onPairingsChanged(): void
     {
 

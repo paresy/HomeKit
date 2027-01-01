@@ -68,7 +68,8 @@ class HomeKitManager
     // - merges the legacy per-type Accessory<Type> properties into the unified 'Accessories' property
     // - rewrites the stored IDs, so that aid = ID + 1 and the increment generator of the list can start at 1
     // - runs the per-type doMigrate over all rows
-    // - moves the ConfigurationNumber, AccessoryKeyPair and Pairings properties into their attributes
+    // - moves the ConfigurationNumber property into its attribute
+    // - empties the legacy AccessoryKeyPair and Pairings properties, once ApplyChanges copied them into their attributes
     //Returns the new persistence or null if nothing changed
     public static function migratePersistence(array $persistence): ?array
     {
@@ -139,13 +140,14 @@ class HomeKitManager
             $changed = true;
         }
 
-        //The key pair and the pairings are no user configuration and live inside attributes now
-        foreach (['AccessoryKeyPair', 'Pairings'] as $name) {
-            if (isset($configuration[$name])) {
-                $attributes[$name] = $configuration[$name];
-                unset($configuration[$name]);
-                $changed = true;
-            }
+        //The key pair and the pairings live inside attributes now. The kernel only persists the configuration
+        //of a migration, therefore ApplyChanges copies both into their attributes. As soon as the copy reached
+        //the persistence, the legacy properties are emptied
+        $legacyKeyPair = $configuration['AccessoryKeyPair'] ?? '';
+        if (($legacyKeyPair !== '') && ($legacyKeyPair === ($attributes['AccessoryKeyPair'] ?? ''))) {
+            $configuration['AccessoryKeyPair'] = '';
+            $configuration['Pairings'] = '';
+            $changed = true;
         }
 
         //The hash is recomputed into its attribute on the next ApplyChanges
